@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Site</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: white;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .welcome {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .welcome.show {
+      opacity: 1;
+    }
+
+    .box {
+      width: 280px;
+      height: 280px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: none;
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+      transition: all 0.4s ease;
+      margin: 0 auto;
+    }
+
+    .box:hover {
+      transform: scale(1.08);
+      box-shadow: 0 30px 60px rgba(102, 126, 234, 0.6);
+    }
+
+    .box.active {
+      cursor: pointer;
+    }
+
+    .dropdown {
+      margin-top: 30px;
+      display: none;
+    }
+
+    select {
+      padding: 14px 20px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      background: #1a1a1a;
+      color: white;
+      border: none;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .next-btn {
+      margin-top: 30px;
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      background: #4facfe;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .next-btn:hover {
+      background: #00f2fe;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome" id="welcome">
+    <h1>Refresh to Begin</h1>
+    <p style="margin: 15px 0; opacity: 0.8;">Move your cursor to the box</p>
+    
+    <div class="box" id="magicBox">
+      CLICK HERE
+    </div>
+
+    <div class="dropdown" id="dropdown">
+      <select id="stateSelect">
+        <option value="">Select State</option>
+        <option value="California">California</option>
+        <option value="New York">New York</option>
+        <option value="Texas">Texas</option>
+        <option value="Florida">Florida</option>
+        <option value="Illinois">Illinois</option>
+        <!-- Add more states as needed -->
+      </select>
+    </div>
+
+    <button class="next-btn" id="nextBtn">Go to Next Page →</button>
+  </div>
+
+  <script>
+    const box = document.getElementById('magicBox');
+    const dropdown = document.getElementById('dropdown');
+    const nextBtn = document.getElementById('nextBtn');
+    const welcome = document.getElementById('welcome');
+
+    // Show content after refresh (simulated by page load)
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        welcome.classList.add('show');
+      }, 600);
+    });
+
+    // Make box clickable only when mouse is over it
+    let canClick = false;
+
+    box.addEventListener('mouseenter', () => {
+      canClick = true;
+      box.classList.add('active');
+    });
+
+    box.addEventListener('mouseleave', () => {
+      canClick = false;
+      box.classList.remove('active');
+    });
+
+    // Click handler
+    box.addEventListener('click', () => {
+      if (!canClick) return;
+
+      dropdown.style.display = 'block';
+      nextBtn.style.display = 'inline-block';
+      
+      // Optional: Change box text after click
+      box.textContent = "✓ SELECTED";
+      box.style.pointerEvents = "none";
+    });
+
+    // Next button action
+    nextBtn.addEventListener('click', () => {
+      const selected = document.getElementById('stateSelect').value;
+      if (selected) {
+        alert(`Going to next page with ${selected} selected!`);
+        // Replace with your actual next page
+        // window.location.href = "page2.html";
+      } else {
+        alert("Please select a state first");
+      }
+    });
+  </script>
+</body>
+</html>
